@@ -47,7 +47,7 @@ app.initializers.add('fof/share-social', () => {
       items.add(
         'share-social',
         <Button
-          class="Button Button-icon Button--share"
+          class="Button Button--share"
           icon="fas fa-share-alt"
           onclick={() =>
             app.modal.show(() => import('./components/ShareModal'), {
