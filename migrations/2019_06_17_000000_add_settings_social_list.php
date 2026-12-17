@@ -9,11 +9,13 @@
  * file that was distributed with this source code.
  */
 
+use Flarum\Settings\DatabaseSettingsRepository;
 use Illuminate\Database\Schema\Builder;
 
 return [
     'up' => function (Builder $schema) {
-        $settings = resolve('flarum.settings');
+        // During installation flarum.settings is unbound and SettingsRepositoryInterface is a no-op stub.
+        $settings = new DatabaseSettingsRepository($schema->getConnection());
 
         if ($value = $settings->get($key = 'avatar4eg.share-social.list')) {
             $json = json_decode($value);
