@@ -18,6 +18,14 @@
   }
 }
 
+// Core lines up the phone sidebar's items by baseline, which puts a plain button
+// lower than a button group such as Follow.
+.DiscussionPage-nav > ul > .item-share-social {
+  @media @phone {
+    vertical-align: top;
+  }
+}
+
 .item-share-social {
   // Keep the ButtonGroup's main + toggle buttons on one line on mobile
   @media @phone {
