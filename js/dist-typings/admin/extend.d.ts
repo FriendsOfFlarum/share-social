@@ -1,2 +1,3 @@
-declare const _default: import("flarum/common/extenders/Admin").default[];
+import NetworkSettings from './extenders/NetworkSettings';
+declare const _default: (NetworkSettings | import("flarum/common/extenders/Admin").default)[];
 export default _default;

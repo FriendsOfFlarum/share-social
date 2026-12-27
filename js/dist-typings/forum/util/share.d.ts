@@ -4,12 +4,13 @@ export type ShareData = {
     title: string;
     description: string;
 };
-type NetworkAction = string | ((data: ShareData) => void);
-export declare const networks: Record<string, NetworkAction>;
-export declare const networkIcons: Record<string, string>;
-export declare const getNetworkIcon: (network: string) => string;
 export type ShareableDiscussion = Discussion & {
     shareUrl: () => string;
+};
+export type NetworkAction = (data: ShareData, discussion: ShareableDiscussion) => void | Promise<void>;
+export type NetworkHandler = {
+    action: NetworkAction;
+    isAvailable?: (discussion: ShareableDiscussion) => boolean;
 };
 export declare const data: (discussion: ShareableDiscussion) => ShareData;
 export declare const getNativeData: ({ title, description, url }: ShareData) => {
@@ -18,4 +19,7 @@ export declare const getNativeData: ({ title, description, url }: ShareData) => 
     url: string;
 };
 export declare const canNativeShare: (discussion: ShareableDiscussion) => boolean;
-export {};
+/**
+ * What networks without an address do. Other extensions add theirs with the `ShareNetworks` extender.
+ */
+export declare const networkHandlers: Map<string, NetworkHandler>;

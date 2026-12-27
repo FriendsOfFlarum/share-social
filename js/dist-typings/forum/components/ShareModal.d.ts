@@ -4,7 +4,6 @@ import ItemList from 'flarum/common/utils/ItemList';
 import Mithril from 'mithril';
 import { ShareableDiscussion } from '../util/share';
 export interface IShareModalAttrs extends IInternalModalAttrs {
-    networks: string[];
     discussion: ShareableDiscussion;
 }
 export default class ShareModal extends Modal<IShareModalAttrs> {
