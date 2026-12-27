@@ -62,8 +62,7 @@ class ShareNetworks implements ExtenderInterface
 
                 $defaults->put($key, false);
 
-                // Bound from Flarum 2.1.
-                if ($extension !== null && $container->bound('flarum.settings.default.extensions')) {
+                if ($extension !== null) {
                     $container->make('flarum.settings.default.extensions')->put($key, ['extension' => $extension->getId(), 'declarative' => false]);
                 }
             }

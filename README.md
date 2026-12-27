@@ -13,6 +13,8 @@ A [Flarum](http://flarum.org) extension. Add a button to share discussions throu
 
 ### Installation
 
+Requires Flarum 2.1 or later.
+
 ```sh
 composer require fof/share-social
 ```
@@ -25,7 +27,7 @@ composer update fof/share-social
 
 ### Adding a network
 
-Other extensions, or your forum's own `extend.php`, can add networks. An added network gets a switch on this extension's settings page, and is off until an admin turns it on.
+Other extensions, or your forum's own `extend.php`, can add networks. An added network gets a switch on the Networks tab of this extension's settings page, and is off until an admin turns it on.
 
 ```php
 use Flarum\Extend;

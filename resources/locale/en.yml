@@ -1,12 +1,28 @@
 fof-share-social:
   admin:
+    sections:
+      button:
+        label: Share button
+        description: What happens when someone presses Share on a discussion.
+      link:
+        label: Link
+        description: The address that gets shared, and whether people can copy it.
+      networks:
+        label: Enabled networks
+        description: Where people can share discussions. Extensions can add more.
+
     settings:
       canonical-urls: Use canonical URLs for sharing
       plain-copy: Display plain URL copy
       default-option: Default share option
       default-option-help: |
-        Choosing a default option will convert the modal into a dropdown button. The option must also be enabled below, otherwise the modal is used.
+        Choosing a default option will convert the modal into a dropdown button. The option must also be enabled on the Networks tab, otherwise the modal is used.
         "Native Share" also needs a browser that supports it, and uses the modal in any other.
+
+    tabs:
+      general: General
+      networks: Networks
+
   forum:
     discussion:
       share_button: Share
