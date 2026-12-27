@@ -29,6 +29,7 @@
     "webpack-cli": "^7.2.3"
   },
   "resolutions": {
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "**/type-coverage-core/minimatch": "^11.0.8"
   }
 }
