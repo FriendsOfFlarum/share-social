@@ -29,11 +29,11 @@ class ShareNetworks implements ExtenderInterface
     /**
      * Add a network, or replace the one with the same name.
      *
-     * @param string $name Lowercase letters, digits, hyphens and underscores, up to 74 characters. The button gets the CSS class `Share--{name}`.
-     * @param string $label Translation key. It must be in a `lib` namespace, such as `acme-threads.lib.threads`.
-     * @param string $icon Font Awesome classes, such as `fab fa-threads`.
-     * @param string|null $url The address to open. `{url}`, `{title}` and `{description}` are filled in, encoded.
-     *     Leave it out for a network that the JavaScript `ShareNetworks` extender gives an action.
+     * @param string      $name  Lowercase letters, digits, hyphens and underscores, up to 74 characters. The button gets the CSS class `Share--{name}`.
+     * @param string      $label Translation key. It must be in a `lib` namespace, such as `acme-threads.lib.threads`.
+     * @param string      $icon  Font Awesome classes, such as `fab fa-threads`.
+     * @param string|null $url   The address to open. `{url}`, `{title}` and `{description}` are filled in, encoded.
+     *                           Leave it out for a network that the JavaScript `ShareNetworks` extender gives an action.
      */
     public function add(string $name, string $label, string $icon, ?string $url = null): self
     {

@@ -14,11 +14,11 @@ namespace FoF\ShareSocial;
 class Network
 {
     /**
-     * @param string $name Identifies the network in settings and CSS classes.
-     * @param string $label Translation key, in a `lib` namespace so both frontends have it.
-     * @param string $icon Font Awesome classes.
-     * @param string|null $url Share address with `{url}`, `{title}` and `{description}` placeholders, or null when
-     *     the network has a JavaScript action.
+     * @param string      $name  Identifies the network in settings and CSS classes.
+     * @param string      $label Translation key, in a `lib` namespace so both frontends have it.
+     * @param string      $icon  Font Awesome classes.
+     * @param string|null $url   Share address with `{url}`, `{title}` and `{description}` placeholders, or null when
+     *                           the network has a JavaScript action.
      */
     public function __construct(
         public readonly string $name,
