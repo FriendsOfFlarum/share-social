@@ -15,8 +15,22 @@ use Flarum\Api\Resource;
 use Flarum\Api\Schema;
 use Flarum\Discussion\Discussion;
 use Flarum\Extend;
+use Flarum\Http\SlugManager;
 use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
+
+$networks = ['facebook', 'twitter', 'linkedin', 'reddit', 'whatsapp', 'telegram', 'vkontakte', 'odnoklassniki', 'my_mail', 'qq', 'qzone', 'native'];
+
+$settings = (new Extend\Settings())
+    ->default('fof-share-social.plain-copy', true)
+    ->default('fof-share-social.canonical-urls', false)
+    ->default('fof-share-social.default-option', '')
+    ->serializeToForum('fof-share-social.plain-copy', 'fof-share-social.plain-copy', 'boolval')
+    ->serializeToForum('fof-share-social.default', 'fof-share-social.default-option');
+
+foreach ($networks as $network) {
+    $settings->default('fof-share-social.networks.'.$network, false);
+}
 
 return [
     (new Extend\Frontend('forum'))
@@ -30,27 +44,19 @@ return [
 
     new Extend\Locales(__DIR__.'/resources/locale'),
 
-    (new Extend\Settings())
-        ->default('fof-share-social.plain-copy', true)
-        ->serializeToForum('fof-share-social.plain-copy', 'fof-share-social.plain-copy')
-        ->serializeToForum('fof-share-social.default', 'fof-share-social.default-option'),
+    $settings,
 
     (new Extend\ApiResource(Resource\ForumResource::class))
         ->fields(fn () => [
             Schema\Arr::make('fof-share-social.networks')
-                ->get(function () {
+                ->get(function () use ($networks) {
                     /** @var SettingsRepositoryInterface $settings */
                     $settings = resolve(SettingsRepositoryInterface::class);
-                    $keys = ['facebook', 'twitter', 'linkedin', 'reddit', 'whatsapp', 'telegram', 'vkontakte', 'odnoklassniki', 'my_mail', 'qq', 'qzone', 'native'];
-                    $networks = [];
 
-                    foreach ($keys as $key) {
-                        if ($settings->get('fof-share-social.networks.'.$key)) {
-                            $networks[] = $key;
-                        }
-                    }
-
-                    return $networks;
+                    return array_values(array_filter(
+                        $networks,
+                        fn (string $network) => $settings->get('fof-share-social.networks.'.$network)
+                    ));
                 }),
         ]),
 
@@ -63,11 +69,11 @@ return [
                     /** @var UrlGenerator $url */
                     $url = resolve(UrlGenerator::class);
 
-                    $canonical = (bool) $settings->get('fof-share-social.canonical-urls');
+                    $slug = $settings->get('fof-share-social.canonical-urls')
+                        ? resolve(SlugManager::class)->forResource(Discussion::class)->toSlug($discussion)
+                        : (string) $discussion->id;
 
-                    return $url->to('forum')->route('discussion', [
-                        'id' => $discussion->id.($canonical ? (trim($discussion->slug) ? '-'.$discussion->slug : '') : ''),
-                    ]);
+                    return $url->to('forum')->route('discussion', ['id' => $slug]);
                 }),
         ]),
 ];

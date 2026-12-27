@@ -5,8 +5,8 @@ fof-share-social:
       plain-copy: Display plain URL copy
       default-option: Default share option
       default-option-help: |
-        Choosing a default option will convert the modal into a dropdown button.
-        If "Native Share" is selected, it will only be shown if the browser supports it, otherwise behavior reverts to original modal.
+        Choosing a default option will convert the modal into a dropdown button. The option must also be enabled below, otherwise the modal is used.
+        "Native Share" also needs a browser that supports it, and uses the modal in any other.
   forum:
     discussion:
       share_button: Share
@@ -15,6 +15,11 @@ fof-share-social:
     modal:
       title: Share
       copy_button: Copy
+      copy_success: Link copied.
+      copy_error: The link couldn't be copied. Select it and copy it yourself.
+      url_label: Link to this discussion
+
+    share_error: Sharing failed. Please try again.
 
   lib:
     networks:

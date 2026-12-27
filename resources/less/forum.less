@@ -7,7 +7,18 @@
 .FofShareSocialModal .Modal-body {
   .ShareUrl {
     display: flex;
+    width: 100%;
     gap: 5px;
+    margin-top: 10px;
+
+    // Core dims read-only fields.
+    .FormControl {
+      opacity: 1;
+    }
+  }
+
+  .ShareUrl-error {
+    width: 100%;
     margin-top: 10px;
   }
 
@@ -81,13 +92,14 @@
   }
 }
 
+// The label colours, and the darker shades of some brands, keep the text's contrast at 4.5:1 or more.
 .item-share-social, .FofShareSocialModal {
   .Share--facebook {
     .Button--color(#fff, #3B5998);
   }
 
   .Share--vkontakte {
-    .Button--color(#fff, #567ca4);
+    .Button--color(#fff, #4d7198);
   }
 
   .Share--twitter {
@@ -95,15 +107,15 @@
   }
 
   .Share--reddit {
-    .Button--color(#fff, #FF4500);
+    .Button--color(#fff, #D93900);
   }
 
   .Share--odnoklassniki {
-    .Button--color(#fff, #EE8208);
+    .Button--color(#111, #EE8208);
   }
 
   .Share--my_mail {
-    .Button--color(#fff, #168DE2);
+    .Button--color(#fff, #1275bd);
   }
 
   .Share--linkedin {
@@ -111,19 +123,19 @@
   }
 
   .Share--qq {
-    .Button--color(#fff, #12B8F6);
+    .Button--color(#111, #12B8F6);
   }
 
   .Share--qzone {
-    .Button--color(#fff, #FFBB30);
+    .Button--color(#111, #FFBB30);
   }
 
   .Share--whatsapp {
-    .Button--color(#fff, #4ac959);
+    .Button--color(#111, #4ac959);
   }
 
   .Share--telegram {
-    .Button--color(#fff, #0088cc);
+    .Button--color(#fff, #0078b4);
   }
 
   .fa-lg {

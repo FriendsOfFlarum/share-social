@@ -36,6 +36,11 @@
             "FoF\\ShareSocial\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "FoF\\ShareSocial\\Tests\\": "tests/"
+        }
+    },
     "extra": {
         "branch-alias": {
             "dev-2.x": "2.x-dev"
@@ -56,14 +61,24 @@
         }
     },
     "require-dev": {
-        "flarum/phpstan": "^2.0.0"
+        "flarum/phpstan": "^2.0.0",
+        "flarum/testing": "^2.0.0"
     },
     "scripts": {
         "analyse:phpstan": "phpstan analyse",
-        "clear-cache:phpstan": "phpstan clear-result-cache"
+        "clear-cache:phpstan": "phpstan clear-result-cache",
+        "test": [
+            "@test:integration"
+        ],
+        "test:setup": "@php tests/integration/setup.php",
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:integration:filter": "phpunit -c tests/phpunit.integration.xml --filter"
     },
     "scripts-descriptions": {
-        "analyse:phpstan": "Run static analysis"
+        "analyse:phpstan": "Run static analysis",
+        "test": "Runs all tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "test:integration": "Runs all integration tests."
     },
     "minimum-stability": "beta",
     "prefer-stable": true
