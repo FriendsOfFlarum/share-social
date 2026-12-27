@@ -16,12 +16,38 @@ beforeAll(() => {
 
 const settings = (): SettingConfigInternal[] => app.registry.getSettings('fof-share-social')!;
 
-it('has a switch for every network, after the general settings', () => {
-  const networks = settings().filter(({ setting }) => setting?.startsWith('fof-share-social.networks.'));
+const layout = () =>
+  app.registry.getTabs('fof-share-social').map(({ id: tab }) => [
+    tab,
+    app.registry
+      .getSections('fof-share-social')
+      .filter((section) => section.tab === tab)
+      .map(({ id }) => [
+        id,
+        settings()
+          .filter(({ section }) => section === id)
+          .map(({ setting }) => setting),
+      ]),
+  ]);
 
-  expect(networks.map(({ setting }) => setting)).toEqual(['fof-share-social.networks.facebook', 'fof-share-social.networks.acme']);
-  expect(networks[1]).toMatchObject({ type: 'boolean', label: ['Acme'] });
-  expect(settings().slice(-2)).toEqual(networks);
+it('has a switch for every network, on a tab after the general settings', () => {
+  expect(layout()).toEqual([
+    [
+      'general',
+      [
+        ['button', ['fof-share-social.default-option']],
+        ['link', ['fof-share-social.canonical-urls', 'fof-share-social.plain-copy']],
+      ],
+    ],
+    ['networks', [['networks', ['fof-share-social.networks.facebook', 'fof-share-social.networks.acme']]]],
+  ]);
+  expect(settings().find(({ setting }) => setting === 'fof-share-social.networks.acme')).toMatchObject({ type: 'boolean', label: ['Acme'] });
+});
+
+it('puts every setting in a section, so none lands on a tab by accident', () => {
+  const sections = app.registry.getSections('fof-share-social').map(({ id }) => id);
+
+  settings().forEach(({ section }) => expect(sections).toContain(section));
 });
 
 it('offers every network as the default', () => {

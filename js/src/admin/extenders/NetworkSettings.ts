@@ -18,6 +18,7 @@ export default class NetworkSettings implements IExtender<AdminApplication> {
       settings.setting(() => ({
         label: app.translator.trans(label),
         setting: `fof-share-social.networks.${name}`,
+        section: 'networks',
         type: 'boolean',
       }));
     }
