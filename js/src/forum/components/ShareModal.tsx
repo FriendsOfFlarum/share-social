@@ -13,7 +13,6 @@ import { getNetworkButtons } from '../util/networks';
 import { ShareableDiscussion } from '../util/share';
 
 export interface IShareModalAttrs extends IInternalModalAttrs {
-  networks: string[];
   discussion: ShareableDiscussion;
 }
 

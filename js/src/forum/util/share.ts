@@ -7,44 +7,14 @@ export type ShareData = {
   description: string;
 };
 
-type NetworkAction = string | ((data: ShareData) => void);
-
-export const networks: Record<string, NetworkAction> = {
-  facebook: '//facebook.com/sharer/sharer.php?u={url}',
-  twitter: '//twitter.com/intent/tweet?url={url}&text={title}',
-  linkedin: '//linkedin.com/sharing/share-offsite/?url={url}',
-  reddit: '//www.reddit.com/submit?url={url}&title={title}',
-  whatsapp: '//api.whatsapp.com/send/?phone&text={title}%20{url}',
-  telegram: '//telegram.me/share/url?url={url}&text={title}',
-
-  vkontakte: '//vk.com/share.php?url={url}&title={title}&description={description}',
-  odnoklassniki: '//connect.ok.ru/offer?url={url}',
-  my_mail: '//connect.mail.ru/share?url={url}&title={title}&description={description}',
-  qq: '//connect.qq.com/widget/shareqq/index.html?url={url}&title={title}',
-  qzone: '//sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url={url}&summary={description}&title={title}',
-
-  // Dismissing the share sheet rejects with an AbortError, and a second tap while
-  // it's open with an InvalidStateError. Neither is a failure; anything else is.
-  native: (shareData) =>
-    navigator.share(getNativeData(shareData)).catch((error) => {
-      if (!['AbortError', 'InvalidStateError'].includes(error?.name)) throw error;
-    }),
-};
-
-export const networkIcons: Record<string, string> = {
-  twitter: 'fa-brands fa-x-twitter',
-  vkontakte: 'fab fa-vk',
-  my_mail: 'fas fa-at',
-  qq: 'fab fa-qq',
-  qzone: 'fas fa-star',
-  native: 'fas fa-share-square',
-};
-
-export const getNetworkIcon = (network: string): string => {
-  return networkIcons[network] || `fab fa-${network}`;
-};
-
 export type ShareableDiscussion = Discussion & { shareUrl: () => string };
+
+export type NetworkAction = (data: ShareData, discussion: ShareableDiscussion) => void | Promise<void>;
+
+export type NetworkHandler = {
+  action: NetworkAction;
+  isAvailable?: (discussion: ShareableDiscussion) => boolean;
+};
 
 export const data = (discussion: ShareableDiscussion): ShareData => {
   const url = discussion.shareUrl();
@@ -66,3 +36,21 @@ export const getNativeData = ({ title, description, url }: ShareData): { title: 
 export const canNativeShare = (discussion: ShareableDiscussion): boolean => {
   return !!navigator.canShare?.({ title: discussion.title(), url: discussion.shareUrl() });
 };
+
+/**
+ * What networks without an address do. Other extensions add theirs with the `ShareNetworks` extender.
+ */
+export const networkHandlers = new Map<string, NetworkHandler>([
+  [
+    'native',
+    {
+      // Dismissing the share sheet rejects with an AbortError, and a second tap while
+      // it's open with an InvalidStateError. Neither is a failure; anything else is.
+      action: (shareData) =>
+        navigator.share(getNativeData(shareData)).catch((error) => {
+          if (!['AbortError', 'InvalidStateError'].includes(error?.name)) throw error;
+        }),
+      isAvailable: canNativeShare,
+    },
+  ],
+]);

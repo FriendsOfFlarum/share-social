@@ -1,9 +1,9 @@
 import { jest } from '@jest/globals';
-import { networks, ShareData } from '../../src/forum/util/share';
+import { networkHandlers, ShareData } from '../../src/forum/util/share';
 
 const payload: ShareData = { url: 'https://example.com/d/1-hello', title: 'Hello', description: 'The first post' };
 
-const nativeShare = networks.native as (data: ShareData) => Promise<void> | void;
+const nativeShare = networkHandlers.get('native')!.action as unknown as (data: ShareData) => Promise<void> | void;
 
 function stubShare(outcome: () => Promise<void>) {
   Object.defineProperty(navigator, 'share', { value: jest.fn(outcome), configurable: true, writable: true });

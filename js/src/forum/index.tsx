@@ -9,6 +9,7 @@ import type { ShareableDiscussion } from './util/share';
 import { getNetworkButtons } from './util/networks';
 
 export { default as extend } from './extend';
+export { default as ShareNetworks } from './extenders/ShareNetworks';
 
 app.initializers.add('fof/share-social', () => {
   extend(DiscussionPage.prototype, 'sidebarItems', function (items) {
@@ -17,7 +18,6 @@ app.initializers.add('fof/share-social', () => {
 
     if (!discussion) return;
 
-    const networks: string[] = app.forum.attribute('fof-share-social.networks');
     const def: string = app.forum.attribute('fof-share-social.default');
 
     const buttons = getNetworkButtons(discussion);
@@ -47,7 +47,6 @@ app.initializers.add('fof/share-social', () => {
           icon="fas fa-share-alt"
           onclick={() =>
             app.modal.show(() => import('./components/ShareModal'), {
-              networks,
               discussion,
             })
           }
