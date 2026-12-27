@@ -74,13 +74,17 @@ class ForumSettingsTest extends TestCase
         $source = file_get_contents(__DIR__.'/../../../js/src/admin/extend.ts');
 
         preg_match_all("/setting: '(fof-share-social\.[^']+)'/", $source, $settings);
-        preg_match_all("/networkSetting\('([^']+)'\)/", $source, $networks);
 
         $this->assertNotEmpty($settings[1]);
-        $this->assertNotEmpty($networks[1]);
 
-        $keys = [...$settings[1], ...array_map(fn (string $network) => "fof-share-social.networks.$network", $networks[1])];
-        $registered = array_keys($this->app()->getContainer()->make(SettingsRepositoryInterface::class)->all());
+        $container = $this->app()->getContainer();
+        $networks = array_keys($container->make('fof-share-social.networks'));
+
+        $this->assertContains('bluesky', $networks);
+        $this->assertContains('mastodon', $networks);
+
+        $keys = [...$settings[1], ...array_map(fn (string $network) => "fof-share-social.networks.$network", $networks)];
+        $registered = array_keys($container->make(SettingsRepositoryInterface::class)->all());
 
         $this->assertSame([], array_values(array_diff($keys, $registered)));
     }

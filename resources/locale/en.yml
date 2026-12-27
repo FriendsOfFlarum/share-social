@@ -25,6 +25,8 @@ fof-share-social:
     networks:
       facebook: Facebook
       twitter: X (formerly Twitter)
+      bluesky: Bluesky
+      mastodon: Mastodon
       linkedin: LinkedIn
       reddit: Reddit
       whatsapp: WhatsApp

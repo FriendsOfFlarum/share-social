@@ -4,9 +4,6 @@
   "private": true,
   "type": "module",
   "prettier": "@flarum/prettier-config",
-  "dependencies": {
-    "pupa": "^3.1.0"
-  },
   "scripts": {
     "dev": "webpack --mode development --watch",
     "build": "webpack --mode production",
