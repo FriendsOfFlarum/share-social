@@ -1,3 +1,6 @@
 node_modules
 vendor
 composer.lock
+.phpunit.cache
+tests/.phpunit.cache
+tests/integration/tmp

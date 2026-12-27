@@ -20,14 +20,14 @@ export const networks: Record<string, NetworkAction> = {
   vkontakte: '//vk.com/share.php?url={url}&title={title}&description={description}',
   odnoklassniki: '//connect.ok.ru/offer?url={url}',
   my_mail: '//connect.mail.ru/share?url={url}&title={title}&description={description}',
-  qq: '//connect.qq.com/widget/shareqq/iframe_index.html?url={url}&title={title}',
+  qq: '//connect.qq.com/widget/shareqq/index.html?url={url}&title={title}',
   qzone: '//sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url={url}&summary={description}&title={title}',
 
-  // Dismissing the share sheet rejects with an AbortError: the reader changed
-  // their mind, which isn't a failure. Anything else still is.
+  // Dismissing the share sheet rejects with an AbortError, and a second tap while
+  // it's open with an InvalidStateError. Neither is a failure; anything else is.
   native: (shareData) =>
     navigator.share(getNativeData(shareData)).catch((error) => {
-      if (error?.name !== 'AbortError') throw error;
+      if (!['AbortError', 'InvalidStateError'].includes(error?.name)) throw error;
     }),
 };
 
@@ -61,6 +61,8 @@ export const getNativeData = ({ title, description, url }: ShareData): { title: 
   url,
 });
 
+// Runs on every redraw, so it leaves out the description, which means parsing the
+// first post. What a browser can share doesn't depend on the text.
 export const canNativeShare = (discussion: ShareableDiscussion): boolean => {
-  return !!navigator.canShare?.(getNativeData(data(discussion)));
+  return !!navigator.canShare?.({ title: discussion.title(), url: discussion.shareUrl() });
 };

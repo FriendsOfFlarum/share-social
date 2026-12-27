@@ -2,7 +2,7 @@ import app from 'flarum/forum/app';
 import ItemList from 'flarum/common/utils/ItemList';
 import Button from 'flarum/common/components/Button';
 import classList from 'flarum/common/utils/classList';
-import { data, getNetworkIcon, networks, ShareableDiscussion } from './share';
+import { canNativeShare, data, getNetworkIcon, networks, ShareableDiscussion } from './share';
 import pupa from 'pupa';
 import Mithril from 'mithril';
 
@@ -31,7 +31,10 @@ export const onNetworkButtonClick = (network: string, discussion: ShareableDiscu
   const action = networks[network];
 
   if (typeof action === 'function') {
-    action(payload);
+    Promise.resolve(action(payload)).catch((error) => {
+      console.error(error);
+      app.alerts.show({ type: 'error' }, app.translator.trans('fof-share-social.forum.share_error'));
+    });
     return;
   }
 
@@ -39,14 +42,14 @@ export const onNetworkButtonClick = (network: string, discussion: ShareableDiscu
   const height = 500;
   const top = window.innerHeight / 2 - height / 2;
   const left = window.innerWidth / 2 - width / 2;
-  const windowParams = `width=${width}, height=${height}, top=${top}, left=${left}, status=no, scrollbars=no, resizable=no`;
+  const windowParams = `noopener, width=${width}, height=${height}, top=${top}, left=${left}, status=no, scrollbars=no, resizable=no`;
 
   const encodedPayload: Record<string, string> = {};
   for (const key in payload) {
     encodedPayload[key] = encodeURIComponent(payload[key as keyof typeof payload]);
   }
 
-  window.open(pupa(action, encodedPayload), app.title, windowParams);
+  window.open(pupa(action, encodedPayload), '_blank', windowParams);
 };
 
 export const getNetworkButtons = (discussion: ShareableDiscussion, isRounded?: boolean): ItemList<Mithril.Children> => {
@@ -56,7 +59,7 @@ export const getNetworkButtons = (discussion: ShareableDiscussion, isRounded?: b
 
   for (const network of enabledNetworks) {
     // Do not add native share option if not supported
-    if (network === 'native' && !navigator.canShare?.(data(discussion))) continue;
+    if (network === 'native' && !canNativeShare(discussion)) continue;
 
     list.add(network, getNetworkButton({ network, discussion, isRounded }));
   }

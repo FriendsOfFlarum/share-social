@@ -1,10 +1,11 @@
 import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
+import type Mithril from 'mithril';
 import DiscussionPage from 'flarum/forum/components/DiscussionPage';
 import Button from 'flarum/common/components/Button';
 import SplitDropdown from 'flarum/common/components/SplitDropdown';
 
-import { data, getNativeData, ShareableDiscussion } from './util/share';
+import type { ShareableDiscussion } from './util/share';
 import { getNetworkButtons } from './util/networks';
 
 export { default as extend } from './extend';
@@ -19,18 +20,13 @@ app.initializers.add('fof/share-social', () => {
     const networks: string[] = app.forum.attribute('fof-share-social.networks');
     const def: string = app.forum.attribute('fof-share-social.default');
 
-    const isNativeShare = def === 'native';
-    const canNativeShare = isNativeShare && navigator.canShare?.(getNativeData(data(discussion)));
+    const buttons = getNetworkButtons(discussion);
 
-    if (def && (!isNativeShare || canNativeShare)) {
-      const list = getNetworkButtons(discussion);
-
+    if (buttons.has(def)) {
       // Use default share button text for native sharing
-      if (isNativeShare) {
-        (list.get('native') as any).children = app.translator.trans('fof-share-social.forum.discussion.share_button');
+      if (def === 'native') {
+        (buttons.get('native') as Mithril.Vnode).children = [app.translator.trans('fof-share-social.forum.discussion.share_button')];
       }
-
-      if (list.isEmpty()) return;
 
       items.add(
         'share-social',
@@ -40,10 +36,10 @@ app.initializers.add('fof/share-social', () => {
           accessibleToggleLabel={app.translator.trans('fof-share-social.forum.discussion.share_dropdown_accessible_label')}
           lazyDraw={true}
         >
-          {list.toArray()}
+          {buttons.toArray()}
         </SplitDropdown>
       );
-    } else {
+    } else if (!buttons.isEmpty() || app.forum.attribute('fof-share-social.plain-copy')) {
       items.add(
         'share-social',
         <Button
